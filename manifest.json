@@ -1,0 +1,39 @@
+{
+  "manifest_version": 3,
+  "name": "トレひろ",
+  "version": "2.7.0",
+  "description": "Trello のカード詳細を広げて左右比率を調整。自動化ボタンの常時表示、カードURL・カードIDのコピー、ラベル色でのカード色付けにも対応（非公式ツール）。",
+  "permissions": ["storage"],
+  "action": {
+    "default_title": "トレひろの設定",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://trello.com/*"],
+      "css": ["content.css"],
+      "js": [
+        "shared.js",
+        "shortcut.js",
+        "content.js",
+        "colorize.js",
+        "autobuttons.js",
+        "cardurl.js",
+        "cardhistory.js",
+        "listid.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": false
+    }
+  ]
+}

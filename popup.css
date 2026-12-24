@@ -1,0 +1,368 @@
+:root {
+  --bg: #ffffff;
+  --fg: #172b4d;
+  --fg-subtle: #626f86;
+  --line: #dfe1e6;
+  --accent: #0c66e4;
+  --accent-soft: #e9f2ff;
+  --track: #dcdfe4;
+  --left: #0c66e4;
+  --right: #8590a2;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1f1f21;
+    --fg: #e2e4e9;
+    --fg-subtle: #9fa6b2;
+    --line: #3c3f44;
+    --accent: #579dff;
+    --accent-soft: #1c2b41;
+    --track: #4a4d52;
+    --left: #579dff;
+    --right: #7d8590;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  width: 300px;
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: -apple-system, "Segoe UI", "Hiragino Kaku Gothic ProN",
+    "Yu Gothic UI", Meiryo, sans-serif;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* ---------------- ヘッダー ---------------- */
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+.head h1 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.switch input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.track {
+  position: relative;
+  display: block;
+  width: 34px;
+  height: 20px;
+  border-radius: 10px;
+  background: var(--track);
+  transition: background 0.15s ease;
+}
+
+.knob {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 0.15s ease;
+}
+
+.switch input:checked + .track {
+  background: var(--accent);
+}
+
+.switch input:checked + .track .knob {
+  transform: translateX(14px);
+}
+
+.switch input:focus-visible + .track {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.switch-text {
+  min-width: 26px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--fg-subtle);
+}
+
+/* ---------------- 本体 ---------------- */
+.body {
+  padding: 4px 16px 8px;
+}
+
+body.is-off .body {
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.field {
+  padding: 12px 0;
+}
+
+.field + .field {
+  border-top: 1px solid var(--line);
+}
+
+.field-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.field-head label {
+  font-weight: 600;
+}
+
+.value {
+  width: 58px;
+  padding: 1px 8px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-family: inherit;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  text-align: center;
+}
+
+.value-entry {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  color: var(--fg-subtle);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.ratio-values {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--fg-subtle);
+  font-size: 11px;
+}
+
+.value:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+input[type="range"] {
+  width: 100%;
+  margin: 2px 0;
+  accent-color: var(--accent);
+}
+
+.scale {
+  display: flex;
+  justify-content: space-between;
+  color: var(--fg-subtle);
+  font-size: 10px;
+}
+
+.hint {
+  margin: 6px 0 0;
+  color: var(--fg-subtle);
+  font-size: 11px;
+}
+
+/* 左右比率のプレビュー */
+.preview {
+  display: flex;
+  height: 26px;
+  margin-top: 6px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  overflow: hidden;
+  font-size: 10px;
+  color: #fff;
+}
+
+.preview span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  overflow: hidden;
+  transition: flex-basis 0.08s linear;
+}
+
+.preview-left {
+  flex: 0 0 60%;
+  background: var(--left);
+}
+
+.preview-right {
+  flex: 1 1 auto;
+  background: var(--right);
+}
+
+/* ---------------- カードの色付け ---------------- */
+/* field-head は baseline 揃えなので、背が高いスイッチだけ中央に戻す */
+.field-head .switch-mini {
+  align-self: center;
+}
+
+/* 1 つの節にスイッチを続けて並べるときの、2 つ目以降の見出し */
+.field-head-next {
+  margin-top: 10px;
+}
+
+.value-mini {
+  width: 46px;
+  padding: 0 6px;
+  font-size: 10px;
+}
+
+.subfield-label {
+  display: block;
+  margin: 10px 0 2px;
+  color: var(--fg-subtle);
+  font-size: 11px;
+}
+
+/* 自動化ボタンを表示するボードの一覧 */
+.board-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.board-list:empty {
+  display: none;
+}
+
+.board-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 12px;
+}
+
+.board-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.board-remove {
+  padding: 0 6px;
+  border: 0;
+  background: transparent;
+  color: var(--fg-subtle);
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+.board-remove:hover {
+  color: var(--accent);
+}
+
+.board-add {
+  margin-top: 6px;
+}
+
+/* 色付け OFF のときは、この節の操作だけを無効化する */
+.field.is-colors-off input[type="range"],
+.field.is-colors-off .scale,
+.field.is-colors-off .swatch {
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.swatch {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+/* 実際のカードと同じ「左端の帯＋うっすら全面」の重ね方でプレビューする */
+.swatch-card {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 6px 8px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background-image: var(--twc-bar), linear-gradient(var(--twc-tint), var(--twc-tint));
+  background-size: 4px 100%, auto;
+  background-position: left center, center;
+  background-repeat: no-repeat, no-repeat;
+  font-size: 10px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ---------------- フッター ---------------- */
+.foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 16px 12px;
+  border-top: 1px solid var(--line);
+}
+
+.reset {
+  padding: 5px 10px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--fg);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.reset:hover {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.saved {
+  color: var(--fg-subtle);
+  font-size: 11px;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.saved.show {
+  opacity: 1;
+}
